@@ -24,15 +24,16 @@ The model is trained on healthcare data and provides quick predictions with an e
 
 ## 📂 Project Structure
 
+```bash
 Diabetes-Prediction/
-│── app.py # Flask backend
-│── Healthcare_model.lb # Trained ML model (joblib file)
+│── app.py                 # Flask backend
+│── Healthcare_model.lb    # Trained ML model (joblib file)
 │── templates/
-│ ├── index.html # Home page with form
-│ ├── project.html # Prediction result page
-│ └── history.html # History of predictions
-│── README.md # Project documentation
-
+│   ├── index.html         # Home page with form
+│   ├── project.html       # Prediction result page
+│   └── history.html       # History of predictions
+│── README.md              # Project documentation
+```
 
 ---
 
@@ -44,45 +45,55 @@ Diabetes-Prediction/
    cd Diabetes-Prediction
 
 
-Install dependencies:
-
+2.Install dependencies:
+```bash
 pip install -r requirements.txt
+```
 
-
-Run the Flask app:
-
+3.Run the Flask app:
+```bash
 python app.py
+```
 
-
-Open your browser and go to:
-
+4.Open your browser and go to:
+```bash
 http://127.0.0.1:5000/
+```
+
+---
 
 🧪 Example Inputs
 
-Age: 21	
-Gender: Male	
-BMI: 26.0	
-Smoking: No	
-Alcohol_Intake: High	
-Exercise_Level: Moderate	
-Family_History: No	
-Cholesterol:	Normal
-Blood_Pressure:	Hypertension
+- **Age**: 21  
+- **Gender**: Male  
+- **BMI**: 26.0  
+- **Smoking**: No  
+- **Alcohol Intake**: High  
+- **Exercise Level**: Moderate  
+- **Family History**: No  
+- **Cholesterol**: Normal  
+- **Blood Pressure**: Hypertension  
+
 
 👉 Output: "Low"
 
+---
+
 📊 Output Screenshots
 
-🏠 Home Page
+- 🏠 Home Page
 
-📋 Result Page
+- 📋 Result Page
 
-📜 Prediction History
+- 📜 Prediction History
+
+---
 
 🤝 Contributing
 
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+
+---
 
 📜 License
 
