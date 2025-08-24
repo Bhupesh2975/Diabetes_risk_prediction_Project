@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #16A085, #1ABC9C);
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+            background: #2C3E50;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            padding: 40px;
+            text-align: center;
+        }
+        table {
+            width: 95%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+            color: black;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #16A085;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/project">Prediction</a>
+        <a href="/history">History</a>
+    </nav>
+
+    <div class="container">
+        <h1>Prediction History</h1>
+        {% if history %}
+        <table>
+            <tr>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>BMI</th>
+                <th>Smoking</th>
+                <th>Alcohol Intake</th>
+                <th>Exercise Level</th>
+                <th>Family History</th>
+                <th>Cholesterol</th>
+                <th>Blood Pressure</th>
+                <th>Diabetes Risk</th>
+            </tr>
+            {% for row in history %}
+            <tr>
+                <td>{{ row['Age'] }}</td>
+                <td>{{ row['Gender'] }}</td>
+                <td>{{ row['BMI'] }}</td>
+                <td>{{ row['Smoking'] }}</td>
+                <td>{{ row['Alcohol_Intake'] }}</td>
+                <td>{{ row['Exercise_Level'] }}</td>
+                <td>{{ row['Family_History'] }}</td>
+                <td>{{ row['Cholesterol'] }}</td>
+                <td>{{ row['Blood_Pressure'] }}</td>
+                <td>{{ row['result'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No history available yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

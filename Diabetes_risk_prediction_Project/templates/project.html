@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Disease Risk Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #205fe8, #2ff52f);
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+            background: #2C3E50;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            padding: 30px;
+            text-align: center;
+        }
+        form {
+            background: white;
+            color: black;
+            padding: 25px;
+            border-radius: 12px;
+            display: block;
+            max-width: 450px;
+            margin: auto;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        button {
+            background: #27AE60;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+            width: 100%;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #2ECC71;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        h3 {
+            margin-top: 25px;
+            background: #34495E;
+            padding: 15px;
+            border-radius: 8px;
+            display: inline-block;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/project">Prediction</a>
+        <a href="/history">History</a>
+    </nav>
+
+    <div class="container">
+        <h1>Disease Risk Prediction</h1>
+        <form method="POST" action="/project">
+            <label>Age:</label>
+            <input type="number" name="Age" placeholder="Age" required>
+
+            <label>BMI:</label>
+            <input type="number" name="BMI" placeholder="BMI" required>
+
+            <label>Smoking:</label>
+            <select name="Smoking" required>
+                <option value="">--Enter here--</option>
+                <option value="0">Non-Smoker</option>
+                <option value="1">Smoker</option>
+            </select>
+
+            <label>Gender:</label>
+            <select name="Gender" required>
+                <option value="">--Choose your gender--</option>
+                <option value="0">Female</option>
+                <option value="1">Male</option>
+            </select>
+
+            <label>Family History:</label>
+            <select name="Family_History" required>
+                <option value="">--Enter here--</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Alcohol Intake:</label>
+            <select name="Alcohol_Intake" required>
+                <option value="">--choose one of them--</option>
+                <option value="0">No Alcohol</option>
+                <option value="1">Alcohol Consumption</option>
+            </select>
+
+            <label>Cholesterol:</label>
+            <select name="Cholesterol" required>
+                <option value="">--Enter your cholesterol status--</option>
+                <option value="2">Normal</option>
+                <option value="0">Borderline</option>
+                <option value="1">High</option>
+            </select>
+
+            <label>Blood Pressure:</label>
+            <select name="Blood_Pressure" required>
+                <option value="">--Mention your BP--</option>
+                <option value="0">Hypertension</option>
+                <option value="1">Normal</option>
+                <option value="2">Prehypertension</option>
+            </select>
+
+            <label>Exercise Level:</label>
+            <select name="Exercise_Level" required>
+                <option value="">--Are you lazy?--</option>
+                <option value="0">No Exercise</option>
+                <option value="1">Regular Exercise</option>
+            </select>
+            
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction is not none %}
+            <h3>Prediction Result: <strong>{{ prediction }}</strong></h3>
+        {% endif %}
+    </div>
+</body>
+</html>
